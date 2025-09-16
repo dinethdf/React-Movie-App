@@ -2,20 +2,26 @@ import {useState} from 'react'
 import './App.css'
 import { useReducer } from 'react';
 
-function App() {
 
-const Card = ({title}) =>{
+const reduser = (state, action) =>{
+  switch(action.type){
+    case 'INCREMENT':
+      return {count: state.count + 1};
+    case 'DECREMENT':
+      return {count: state.count - 1};
+    case 'MULTIPLY':
+      return {count: state.count * 2};
+    default:
+      return state;
+  }
 
-  return(
-    <div>
-      <h2>
-        {title}
-      </h2>
-    </div>
-  )
 }
 
-const [count, setCount] = useReducer(0);
+
+function App() {
+
+
+const [count, setCount] = useReducer(reduser, {count:0});
 
 
 
